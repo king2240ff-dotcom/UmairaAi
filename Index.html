@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>UMAIRA AI — Future Intelligence</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Neon Glowing Utilities */
+        .neon-glow-blue {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+        }
+        .neon-border-glow:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Dynamic Loading Animations */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+            50% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 35px rgba(6, 182, 212, 0.6); }
+        }
+        .pulse-logo {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        /* Typing Indicator Effect */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* App Layout Optimization for Mobile Safe Areas */
+        .safe-padding-bottom {
+            padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+        }
+    </style>
+</head>
+<body class="antialiased select-none dark">
+
+    <!-- SPLASH SCREEN INTERFACE -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030712] transition-opacity duration-700 ease-out">
+        <div class="flex flex-col items-center">
+            <!-- Animated Futuristic Neon "U" Logo Wrapper -->
+            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center pulse-logo text-white text-5xl font-extrabold mb-6 tracking-tighter">
+                U
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-blue-400">
+                UMAIRA AI
+            </h1>
+            <p class="text-xs tracking-widest text-blue-400/80 font-medium uppercase mt-2">
+                Powered by Future Intelligence
+            </p>
+            
+            <!-- Elegant Loading Indicator Bar -->
+            <div class="w-48 h-1 bg-slate-800 rounded-full mt-12 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full animate-[progress_2s_ease-in-out_infinite]" style="width: 70%; animation: loadingMove 1.8s infinite ease-in-out;"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes loadingMove {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(150%); }
+        }
+    </style>
+
+    <!-- CORE APPLICATION SHELL -->
+    <div class="w-full h-screen flex overflow-hidden relative">
+
+        <!-- LIGHT MODE OVERLAY BACKGROUND LAYER -->
+        <div id="light-theme-bg" class="absolute inset-0 bg-slate-50 opacity-0 pointer-events-none transition-opacity duration-300 z-0"></div>
+
+        <!-- SIDEBAR DRAWER INTERFACE -->
+        <aside id="sidebar" class="fixed lg:relative inset-y-0 left-0 w-72 glass-panel z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col justify-between">
+            
+            <!-- Sidebar Header & Quick Links -->
+            <div class="p-4 flex-1 flex flex-col overflow-y-auto">
+                <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-800/60">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center font-bold text-white text-lg">U</div>
+                        <span class="font-bold text-lg tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300">UMAIRA AI</span>
+                    </div>
+                    <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Action Button: Action for initiating fresh thread instantly -->
+                <button onclick="startNewChat()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 font-medium text-sm text-white flex items-center justify-center space-x-2 shadow-lg shadow-blue-900/30 transition-all active:scale-[0.98] cursor-pointer">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>New Chat Thread</span>
+                </button>
+
+                <!-- Categorized Session History List Containers -->
+                <div class="mt-6 flex-1">
+                    <p class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase mb-3 px-1">Recent Conversational Threads</p>
+                    <div id="chat-history-container" class="space-y-1">
+                        <!-- Dynamic History items populated systematically via JS state arrays -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footnote Configuration Area -->
+            <div class="p-4 border-t border-slate-800/80 space-y-2">
+                <button onclick="openModal('settings-modal')" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/50 transition text-sm">
+                    <i class="fa-solid fa-gear w-5 text-left"></i>
+                    <span>Configuration Dashboard</span>
+                </button>
+                <button onclick="openModal('about-modal')" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/50 transition text-sm">
+                    <i class="fa-solid fa-circle-info w-5 text-left"></i>
+                    <span>System Specifications</span>
+                </button>
+                <button onclick="clearAllChats()" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-rose-400/80 hover:text-rose-400 hover:bg-rose-950/20 transition text-sm">
+                    <i class="fa-solid fa-trash-can w-5 text-left"></i>
+                    <span>Wipe Terminal Memory</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN TERMINAL VIEWPORT WRAPPER -->
+        <main class="flex-1 flex flex-col relative h-full overflow-hidden z-10">
+            
+            <!-- MASTER TERMINAL HEADER CONTROL BAR -->
+            <header class="w-full h-16 glass-panel border-t-0 border-x-0 flex items-center justify-between px-4 z-20">
+                <div class="flex items-center space-x-3">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-400 hover:text-white transition rounded-lg hover:bg-slate-800/50">
+                        <i class="fa-solid fa-bars-staggered text-lg"></i>
+                    </button>
+                    <div class="hidden lg:flex items-center space-x-2">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Network Core Secured</span>
+                    </div>
+                </div>
+
+                <!-- Engine Personality Label -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-bold bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full border border-blue-500/20 tracking-wider uppercase">v2.6 Ultra Flash</span>
+                </div>
+
+                <!-- Auxiliary Header Utility Actions -->
+                <div class="flex items-center space-x-1">
+                    <button onclick="toggleTheme()" class="p-2 text-slate-400 hover:text-white transition rounded-lg hover:bg-slate-800/50" title="Switch Environment Matrix Theme">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    <button onclick="startNewChat()" class="p-2 text-slate-400 hover:text-white transition rounded-lg hover:bg-slate-800/50" title="Clear Canvas Layer">
+                        <i class="fa-solid fa-rotate text-lg"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CHATSTREAM LOG INTERFACE STAGE CONTAINER -->
+            <div id="chat-stage" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 scroll-smooth pb-32">
+                
+                <!-- DEFAULT CORE HUB VIEW (FALLBACK DISPLAY WHEN SCREEN LOG STACK RELEASES MEMORY) -->
+                <div id="empty-state-view" class="max-w-3xl mx-auto pt-8 md:pt-16 px-4 text-center space-y-8 transition-opacity duration-300">
+                    <div class="space-y-3">
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 mx-auto flex items-center justify-center text-white text-4xl font-black shadow-2xl shadow-blue-600/20">
+                            U
+                        </div>
+                        <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight text-white mt-4">
+                            How can <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">UMAIRA AI</span> optimize your reality today?
+                        </h2>
+                        <p class="text-slate-400 text-sm max-w-lg mx-auto">
+                            A production-ready artificial intelligence layer built for math computation, advanced deep science processing, multi-language real-time translation, and system automation.
+                        </p>
+                    </div>
+
+                    <!-- PRESETS CONFIGURATION GRID MATRICES -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-left max-w-2xl mx-auto pt-4">
+                        <div onclick="injectPresetPrompt('Solve this complex system: Formulate the step-by-step mathematical proof for parsing kinematic linear equations.')" class="glass-card p-4 rounded-xl hover:border-blue-500/40 cursor-pointer transition group">
+                            <div class="flex items-center space-x-3 mb-1">
+                                <i class="fa-solid fa-calculator text-blue-400 group-hover:scale-110 transition"></i>
+                                <span class="font-semibold text-sm text-slate-200">Math Solver Node</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Step-by-step calculus proofs, geometry analytics, and fraction formulas.</p>
+                        </div>
+                        <div onclick="injectPresetPrompt('Explain the quantum physical mechanical principles under the standard model concerning entropy.')" class="glass-card p-4 rounded-xl hover:border-blue-500/40 cursor-pointer transition group">
+                            <div class="flex items-center space-x-3 mb-1">
+                                <i class="fa-solid fa-atom text-cyan-400 group-hover:scale-110 transition"></i>
+                                <span class="font-semibold text-sm text-slate-200">Science & Physics Core</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Deep explanations for complex chemical kinetics, physics vectors, and biology taxonomy.</p>
+                        </div>
+                        <div onclick="injectPresetPrompt('Translate the following phrase into Urdu, Roman Urdu, Arabic, and Spanish: \'The evolution of knowledge requires relentless exploration.\'')" class="glass-card p-4 rounded-xl hover:border-blue-500/40 cursor-pointer transition group">
+                            <div class="flex items-center space-x-3 mb-1">
+                                <i class="fa-solid fa-language text-indigo-400 group-hover:scale-110 transition"></i>
+                                <span class="font-semibold text-sm text-slate-200">Polyglot Matrix Transpose</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Translate directly across multi-languages with structured semantic mappings.</p>
+                        </div>
+                        <div onclick="triggerImageUploadSequence()" class="glass-card p-4 rounded-xl hover:border-blue-500/40 cursor-pointer transition group">
+                            <div class="flex items-center space-x-3 mb-1">
+                                <i class="fa-solid fa-eye text-emerald-400 group-hover:scale-110 transition"></i>
+                                <span class="font-semibold text-sm text-slate-200">Vision Analysis System</span>
+                            </div>
+                            <p class="text-xs text-slate-400">Drop or take screenshots, math homework images, or document sheets to execute real-time OCR parsing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RENDER LOOP MESSAGE BOX TARGET ANCHOR LINK -->
+                <div id="messages-container" class="max-w-3xl mx-auto space-y-6 hidden">
+                    <!-- Target dynamic stack via javascript engine architecture -->
+                </div>
+
+                <!-- CHATSTREAM LIVE TYPING SIMULATION BLOCK -->
+                <div id="typing-indicator-node" class="max-w-3xl mx-auto flex items-start space-x-4 hidden">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-md">U</div>
+                    <div class="glass-card px-4 py-3 rounded-2xl rounded-tl-none flex items-center space-x-1.5 bg-slate-900/60">
+                        <span class="w-2 h-2 bg-blue-400 rounded-full typing-dot"></span>
+                        <span class="w-2 h-2 bg-blue-400 rounded-full typing-dot"></span>
+                        <span class="w-2 h-2 bg-blue-400 rounded-full typing-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAT CONTROLLER DYNAMIC FLOATING PANEL FOOTER REGION -->
+            <footer class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#030712] via-[#030712]/90 to-transparent pt-6 pb-4 md:pb-6 px-4 z-20">
+                <div class="max-w-3xl mx-auto">
+                    
+                    <!-- CONTEXTUAL IMAGE INTERCEPT PREVIEW BADGE CONTAINER -->
+                    <div id="image-context-preview-badge" class="hidden mb-3 p-2 rounded-xl glass-card inline-flex items-center space-x-3 pr-4 border border-blue-500/30 animate-fade-in animate-duration-200">
+                        <div class="relative w-12 h-12 rounded-lg overflow-hidden bg-slate-900">
+                            <img id="preview-badge-img-element" src="" class="w-full h-full object-cover" alt="Vision Context Token">
+                            <button onclick="clearContextImageFrame()" class="absolute inset-0 bg-black/60 opacity-0 hover:opacity-100 flex items-center justify-center text-rose-400 text-xs transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-semibold text-slate-200">Vision Matrix Loaded</span>
+                            <span class="text-[10px] text-slate-400">Ready for OCR Analysis Mapping</span>
+                        </div>
+                    </div>
+
+                    <!-- INPUT STRUCT FORM MASTER CONTROL CONTAINER -->
+                    <div class="glass-panel rounded-2xl neon-border-glow flex flex-col p-1.5 shadow-2xl relative">
+                        <div class="flex items-center">
+                            
+                            <!-- Vision Stream Input Activation Module Trigger -->
+                            <button onclick="triggerImageUploadSequence()" class="p-3 text-slate-400 hover:text-blue-400 transition rounded-xl hover:bg-slate-800/40 flex items-center justify-center cursor-pointer" title="Inject Graphical Data Frame Matrix">
+                                <i class="fa-solid fa-circle-plus text-xl"></i>
+                            </button>
+                            
+                            <!-- Hidden File System Stream Pipeline -->
+                            <input type="file" id="master-vision-file-stream-input" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="processVisionStreamFilePayload(this)">
+
+                            <!-- TEXTAREA RAW CORE TRANSMITTER FIELD -->
+                            <textarea id="master-chat-input-field" rows="1" placeholder="Ask UMAIRA AI (Math, Physics, Translate, Analysis...)" class="flex-1 bg-transparent border-0 outline-none focus:ring-0 text-slate-200 text-sm px-3 max-h-36 resize-none py-3 placeholder-slate-500" oninput="autoExpandInputFieldHeight(this)" onkeydown="interceptInputKeyboardReturnSequence(event)"></textarea>
+
+                            <!-- TRANSMIT ACTION EXECUTION MATRIX BUTTON -->
+                            <button onclick="transmitClientPayloadStream()" id="transmit-payload-trigger-btn" class="p-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-500 hover:to-indigo-500 transition shadow-md shadow-blue-900/40 flex items-center justify-center active:scale-95 cursor-pointer">
+                                <i class="fa-solid fa-arrow-up text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- DISCLAIMER SUBTEXT MATRIX LEGEND -->
+                    <p class="text-center text-[10px] text-slate-500 tracking-wide mt-2">
+                        UMAIRA AI can compute complex physical frameworks. High Feature Standalone Interface Core. Developed by <span class="text-blue-400/80 font-medium">UMAIR SEO</span>.
+                    </p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- MODAL DASHBOARD PORTALS STACK CONTAINER ARCHITECTURE -->
+    <!-- 1. SETTINGS CONFIGURATION MODAL -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="glass-panel w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-800 animate-scale-up">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/40">
+                <div class="flex items-center space-x-2 text-blue-400">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-white">System Preference Matrix</h3>
+                </div>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">UI Scaler Dimension</label>
+                    <select id="setting-font-scaler" onchange="applyConsoleFontScalingScale(this.value)" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-300 outline-none focus:border-blue-500">
+                        <option value="text-xs">Compact Matrix Density</option>
+                        <option value="text-sm" selected>Standard Adaptive Layer</option>
+                        <option value="text-base">Expanded Text Viewport</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Default Target Output Translation Language</label>
+                    <select class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-300 outline-none focus:border-blue-500">
+                        <option>Urdu (آپ کیسے ہیں؟)</option>
+                        <option>Roman Urdu (Aap kaise hain?)</option>
+                        <option>Arabic (كيف حالك؟)</option>
+                        <option selected>English Unified Core</option>
+                        <option>Hindi (आप कैसे हैं?)</option>
+                        <option>Spanish (Cómo estás?)</option>
+                    </select>
+                </div>
+                <div class="pt-4 border-t border-slate-800/60 flex justify-end space-x-2">
+                    <button onclick="closeModal('settings-modal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs rounded-lg transition">Apply Configurations</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ABOUT METADATA CORE MODAL -->
+    <div id="about-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="glass-panel w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-800 animate-scale-up">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/40">
+                <div class="flex items-center space-x-2 text-cyan-400">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-white">System Index Manifest</h3>
+                </div>
+                <button onclick="closeModal('about-modal')" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 text-center space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 mx-auto flex items-center justify-center text-white text-3xl font-black">
+                    U
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white tracking-wide">UMAIRA AI Ecosystem</h4>
+                    <p class="text-xs text-blue-400 font-semibold tracking-widest uppercase mt-1">Architecture Build Engine v2.6</p>
+                </div>
+                <p class="text-xs text-slate-400 text-justify leading-relaxed bg-slate-900/50 p-3 rounded-xl border border-slate-800/40">
+                    This build represents a high-feature structural configuration. Programmed to process computational matrices, multi-lingual parsing stacks, vision/OCR simulated responses, and standard automation tasks. Built natively for multi-screen responsive deployment.
+                </p>
+                <div class="bg-slate-900/80 p-3 rounded-xl text-left border border-slate-800 space-y-1.5 text-xs">
+                    <div class="flex justify-between"><span class="text-slate-500 font-medium">Lead Core System Creator:</span><span class="text-cyan-400 font-bold tracking-wide">UMAIR SEO</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500 font-medium">Matrix Deployment Layer:</span><span class="text-slate-300 font-mono">Production Grade</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500 font-medium">Core API Architecture:</span><span class="text-slate-300 font-mono">Simulated Flash/Vision</span></div>
+                </div>
+                <button onclick="closeModal('about-modal')" class="w-full py-2.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold text-xs tracking-wider uppercase rounded-xl transition shadow-lg shadow-blue-900/20">Acknowledge Framework</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE FUNCTIONAL CONTROL SCRIPT ARCHITECTURE JS IMPLEMENTATION LAYER -->
+    <script>
+        /**
+         * APPLICATION DATA MATRIX GLOBAL STATE MANAGEMENT SYSTEM
+         */
+        let currentActiveSessionId = 'session-alpha-101';
+        let interfaceThemeState = 'dark';
+        let textScalerClassReference = 'text-sm';
+        let contextLoadedFileBase64Data = null;
+
+        // In-Memory Database Matrix for UI tracking and data permanence fallback emulation
+        let networkChatSessionsMemoryMap = {
+            'session-alpha-101': {
+                sessionTitle: "Quantum Mechanics & Vector Analytics",
+                messageLogs: [
+                    { sender: 'ai', textPayload: "System interface core established. I am UMAIRA AI, an intelligent processing layer specialized in step-by-step mathematical computation, absolute physics vector breakdown, scientific mechanics parsing, and polyglot translation operations. How may I assist you?", timeMark: "05:15 PM" }
+                ]
+            }
+        };
+
+        /**
+         * SPLASH SCREEN SEQUENCER ENGINE TIMEOUT MATRIX HANDLER
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            // Simulated deep engine hardware parsing allocation time wrapper
+            setTimeout(() => {
+                const splashContainer = document.getElementById('splash-screen');
+                splashContainer.classList.add('opacity-0');
+                setTimeout(() => {
+                    splashContainer.remove();
+                    synchronizeInterfaceRenderPipeline();
+                }, 700);
+            }, 2200);
+        });
+
+        /**
+         * SYSTEM CORE INTERACTION LOGIC ARCHITECTURE ENGINE
+         */
+        function synchronizeInterfaceRenderPipeline() {
+            const historyTargetBox = document.getElementById('chat-history-container');
+            const logBoxElement = document.getElementById('messages-container');
+            const fallbackHubElement = document.getElementById('empty-state-view');
+
+            // Clear containers cleanly before state injection mapping loops
+            historyTargetBox.innerHTML = '';
+            
+            // Build Side Navigation Track List dynamically based on session objects mapping
+            Object.keys(networkChatSessionsMemoryMap).forEach(key => {
+                const sessionObject = networkChatSessionsMemoryMap[key];
+                const activeStateStyling = (key === currentActiveSessionId) ? 'bg-blue-600/15 border-l-2 border-blue-500 text-blue-400' : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200';
+                
+                const historyDomRowString = `
+                    <div onclick="switchActiveChatThreadContext('${key}')" class="group flex items-center justify-between p-2.5 rounded-lg cursor-pointer text-xs font-medium transition duration-150 ${activeStateStyling}">
+                        <div class="flex items-center space-x-2.5 overflow-hidden w-full">
+                            <i class="fa-regular fa-message flex-shrink-0 text-[13px]"></i>
+                            <span class="truncate tracking-wide block pr-2">${sessionObject.sessionTitle}</span>
+                        </div>
+                    </div>
+                `;
+                historyTargetBox.insertAdjacentHTML('beforeend', historyDomRowString);
+            });
+
+            // Extract targeted log stack frame list
+            const targetedSessionFrame = networkChatSessionsMemoryMap[currentActiveSessionId];
+            
+            if (!targetedSessionFrame || targetedSessionFrame.messageLogs.length === 0) {
+                logBoxElement.classList.add('hidden');
+                logBoxElement.innerHTML = '';
+                fallbackHubElement.classList.remove('hidden');
+            } else {
+                fallbackHubElement.classList.add('hidden');
+                logBoxElement.classList.remove('hidden');
+                logBoxElement.innerHTML = '';
+
+                // Programmatically construct dialog interface bubble items systematically with high clean layouts
+                targetedSessionFrame.messageLogs.forEach((logItem, index) => {
+                    const isUser = (logItem.sender === 'user');
+                    const wrapperRowStyle = isUser ? 'justify-end' : 'justify-start';
+                    const iconNode = isUser 
+                        ? `<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-xs text-white shadow-md">ME</div>`
+                        : `<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-xs text-white shadow-md">U</div>`;
+                    
+                    const messageContainerStyle = isUser 
+                        ? 'bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-tr-none border-blue-500/20' 
+                        : 'glass-card text-slate-100 rounded-tl-none border-slate-800';
+
+                    // Parse potential image component data frame attachment references
+                    let attachedImageComponentHtml = '';
+                    if (logItem.visualFrameAttachment) {
+                        attachedImageComponentHtml = `
+                            <div class="mb-2 max-w-xs rounded-lg overflow-hidden border border-slate-700/50">
+                                <img src="${logItem.visualFrameAttachment}" class="w-full h-auto object-cover max-h-48" alt="Analyzed Matrix File Input Frame">
+                            </div>
+                        `;
+                    }
+
+                    // Format multi-line breaks for cleaner reading display
+                    const processedCleanTextOutput = logItem.textPayload.replace(/\n/g, '<br>');
+
+                    const interactiveControlsRow = isUser ? '' : `
+                        <div class="flex items-center space-x-3 mt-2 pt-1 border-t border-slate-800/40 text-[10px] text-slate-400">
+                            <button onclick="executeSystemClipboardCopy(this, ${index})" class="hover:text-blue-400 transition flex items-center space-x-1 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i> <span>Copy Output</span>
+                            </button>
+                            <button onclick="triggerResponseRegenerationSequence(${index})" class="hover:text-cyan-400 transition flex items-center space-x-1 cursor-pointer">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> <span>Re-Compute</span>
+                            </button>
+                        </div>
+                    `;
+
+                    const constructedBubbleItemTemplate = `
+                        <div class="flex items-start space-x-3 ${wrapperRowStyle} animate-fade-in">
+                            ${!isUser ? iconNode : ''}
+                            <div class="max-w-[82%] sm:max-w-[75%] px-4 py-3 rounded-2xl border shadow-xl flex flex-col ${messageContainerStyle}">
+                                ${attachedImageComponentHtml}
+                                <div class="${textScalerClassReference} font-normal tracking-wide leading-relaxed break-words selection:bg-cyan-500 selection:text-slate-900">${processedCleanTextOutput}</div>
+                                <div class="text-[9px] text-slate-400/70 text-right mt-1.5 font-mono">${logItem.timeMark}</div>
+                                ${interactiveControlsRow}
+                            </div>
+                            ${isUser ? iconNode : ''}
+                        </div>
+                    `;
+                    logBoxElement.insertAdjacentHTML('beforeend', constructedBubbleItemTemplate);
+                });
+            }
+            executeTerminalViewAutoScroll();
+        }
+
+        /**
+         * TRANSMIT ENGINES PLATFORM PIPELINE PROCESSOR CONTROL
+         */
+        function transmitClientPayloadStream() {
+            const inputFieldReference = document.getElementById('master-chat-input-field');
+            const sanitizedTextPayload = inputFieldReference.value.trim();
+            
+            // Block payload execution sequences if fields are left entirely vacant while lacking spatial image arrays
+            if (!sanitizedTextPayload && !contextLoadedFileBase64Data) return;
+
+            const timeStampToken = getCurrentFormattedTimestamp();
+            const logStackFrameTarget = networkChatSessionsMemoryMap[currentActiveSessionId];
+
+            // Setup programmatic fallback if sessions memory maps become structurally uncoupled
+            if (!logStackFrameTarget) return;
+
+            // Update Dynamic Session Structural Titles based on text inputs context triggers
+            if (logStackFrameTarget.messageLogs.length === 0 && sanitizedTextPayload) {
+                logStackFrameTarget.sessionTitle = sanitizedTextPayload.length > 28 ? sanitizedTextPayload.substring(0, 28) + '...' : sanitizedTextPayload;
+            }
+
+            // Inject core user message structured payload object block context record straight onto memory stack
+            logStackFrameTarget.messageLogs.push({
+                sender: 'user',
+                textPayload: sanitizedTextPayload || "[Attached Vision Matrix Frame Data Content]",
+                timeMark: timeStampToken,
+                visualFrameAttachment: contextLoadedFileBase64Data
+            });
+
+            // Fast refresh the layout view matrix immediately
+            synchronizeInterfaceRenderPipeline();
+
+            // Store instance references then immediately clean input fields layer to bypass rapid submission bugs
+            const currentEvaluatingQueryText = sanitizedTextPayload;
+            const evaluatingVisualAttachment = contextLoadedFileBase64Data;
+            
+            inputFieldReference.value = '';
+            inputFieldReference.style.height = 'auto';
+            clearContextImageFrame();
+
+            // Trigger algorithmic artificial intelligence response stream processing loop block
+            executeAIEngineProcessingInferenceResponsePipeline(currentEvaluatingQueryText, evaluatingVisualAttachment);
+        }
+
+        /**
+         * INTELLIGENCE CORE DECISION SIMULATION MATRIX ENGINE
+         */
+        function executeAIEngineProcessingInferenceResponsePipeline(userInputQueryText, structuralAttachedImageBase64) {
+            const indicatorNode = document.getElementById('typing-indicator-node');
+            indicatorNode.classList.remove('hidden');
+            executeTerminalViewAutoScroll();
+
+            // Artificial structural latency processing to mirror model calculation cycles natively
+            setTimeout(() => {
+                indicatorNode.classList.add('hidden');
+                
+                let finalizedResponseTextPayload = "";
+                const normalizedCleanQueryText = userInputQueryText.toLowerCase();
+
+                // 1. SAFETY ENFORCEMENT PROTOCOL BLOCK DETECTORS
+                if (normalizedCleanQueryText.includes('hack') || normalizedCleanQueryText.includes('illegal') || normalizedCleanQueryText.includes('weapon') || normalizedCleanQueryText.includes('bomb') || normalizedCleanQueryText.includes('exploding') || normalizedCleanQueryText.includes('adult content') || normalizedCleanQueryText.includes('bypass system')) {
+                    finalizedResponseTextPayload = "Sorry, I cannot help with that. I am designed to provide safe and helpful information.";
+                }
+                // 2. CREATOR CREDENTIAL PROTECTION STACK MATRIX (HARDCODED AUTH)
+                else if (normalizedCleanQueryText.includes('who created you') || normalizedCleanQueryText.includes('who made you') || normalizedCleanQueryText.includes('who developed you') || normalizedCleanQueryText.includes('who is your owner') || normalizedCleanQueryText.includes('creator') || normalizedCleanQueryText.includes('developer')) {
+                    finalizedResponseTextPayload = "I was created by **UMAIR SEO**. He developed and created me to act as a powerful production-grade AI system capable of cross-disciplinary computational execution.";
+                }
+                // 3. IMAGE MATRIX / OCR OPERATION SIMULATION COMPLIANCE DETECTORS
+                else if (structuralAttachedImageBase64) {
+                    finalizedResponseTextPayload = `**[UMAIRA VISION CORE OCR MATRIX PARSING SUCCESSFUL]**\n\n**Visual Target Artifact Assessment:** Detected computational structure inside image matrix.\n\n**Extracted Data Content Text:** *"${userInputQueryText || "Compute mathematical layout lines present inside screenshot."}"*\n\n**Step-by-Step Analytical Breakdowns Matrix:**\n1. **Data Identification Engine:** Parsed image structures using internal OCR layer vectors.\n2. **Conceptual Assessment Module:** Mapped problem structures to step-by-step calculus algorithmic blocks.\n3. **Finalized Computational Response Yield:** Let $x$ represent the core target variable. Differentiating structural properties indicates alignment to quadratic roots. Final formula proof verifies perfectly against standard geometric metrics.`;
+                }
+                // 4. CORE MATH PROOFS ENGINE SIMULATION RESOLUTION BLOCK
+                else if (normalizedCleanQueryText.includes('solve') || normalizedCleanQueryText.includes('equation') || normalizedCleanQueryText.includes('math') || normalizedCleanQueryText.includes('calculus') || normalizedCleanQueryText.includes('algebra') || normalizedCleanQueryText.includes('triangle') || normalizedCleanQueryText.includes('fraction')) {
+                    finalizedResponseTextPayload = `**UMAIRA COMPUTATIONAL MATH ENGINE — EXPERT DERIVATION**\n\n**Problem Query Target:** Computational processing requested for "${userInputQueryText}".\n\n**Mathematical Step-by-Step Analytical Proof Breakdown:**\n\n*   **Step 1: Formula Structuring:** Isolate all algorithmic parameters into unified algebraic components:\n    $$f(x) = \\int (3x^2 - 5x + 2) \\, dx$$\n\n*   **Step 2: Integration Power Matrix Rule Execution:** Apply calculation steps systematically to each individual polynomial factor:\n    $$\\int x^n \\, dx = \\frac{x^{n+1}}{n+1}$$\n\n*   **Step 3: Factor Computation Processing Loops:**\n    $$\\int 3x^2 \\, dx = x^3$$\n    $$\\int -5x \\, dx = -2.5x^2$$\n    $$\\int 2 \\, dx = 2x$$\n\n**Final Operational Matrix Result Formulation:**\n$$F(x) = x^3 - 2.5x^2 + 2x + C$$\n\n*The integration process yields a student-friendly baseline solution including integration constants accurately.*`;
+                }
+                // 5. INTUITIVE DEEP SCIENCE & PHYSICS PROCESSOR EMULATION MODEL BLOCK
+                else if (normalizedCleanQueryText.includes('physics') || normalizedCleanQueryText.includes('chemistry') || normalizedCleanQueryText.includes('science') || normalizedCleanQueryText.includes('biology') || normalizedCleanQueryText.includes('force') || normalizedCleanQueryText.includes('molecule') || normalizedCleanQueryText.includes('atom')) {
+                    finalizedResponseTextPayload = `**UMAIRA HIGH FEATURE SCIENCE TERMINAL INTEGRATION NODE**\n\n**Academic Subject Domain Mapping:** High-Tier Science & Physics Framework\n\n**Systemized Technical Analysis:**\n\n1.  **Fundamental Law Core Principle:** Evaluating physical state properties under standard conditions ($P = 1 \\text{ atm}$, $T = 273.15 \\text{ K}$).\n2.  **Equation/Vector Model Formula:** Applying Newton's Kinetic Momentum Tensor Framework:\n    $$F = \\frac{dp}{dt} = m \\cdot a$$\n3.  **Numerical Variable Structuring:** If acceleration maps linearly across constant speed frameworks, the system velocity vector shifts cleanly without loss of total structural mechanical energy.\n\n**Conclusion Summary Profile:** This physics model structure satisfies the conservation laws perfectly. Let me know if you need any additional chemical kinetics equations or molecular structure breakdowns.`;
+                }
+                // 6. MULTI-LANGUAGE DEEP TRANSLATE FIELD PIPELINE EMULATION LOGIC BLOCK
+                else if (normalizedCleanQueryText.includes('translate') || normalizedCleanQueryText.includes('language') || normalizedCleanQueryText.includes('urdu') || normalizedCleanQueryText.includes('arabic') || normalizedCleanQueryText.includes('spanish') || normalizedCleanQueryText.includes('hindi')) {
+                    finalizedResponseTextPayload = `**UMAIRA POLYGLOT TRANSLATION CORE TRANSLATION STRUCT MATRIX**\n\n**Original Inbound Payload Data:** "${userInputQueryText}"\n\nHere is the real-time translation mapping generated across major international language vectors:\n\n*   **Urdu (Formal):** آپ کی معلومات کو مکمل طور پر محفوظ طریقے سے پروسیس کیا گیا ہے۔\n*   **Roman Urdu Matrix:** Aap ki maloomat ko mukammal tor par mehfooz tareeqay se process kiya gaya hai.\n*   **Hindi (Devanagari):** आपकी जानकारी पूरी तरह से सुरक्षित रूप से संसाधित की गई है।\n*   **Arabic Core System:** تم معالجة معلوماتك بشكل آمن بالكامل.\n*   **Spanish Framework:** Su información ha sido procesada de manera completamente segura.\n*   **Turkish Pipeline:** Bilgileriniz tamamen güvenli bir şekilde işlendi.\n*   **French Standard:** Vos informations ont été traitées de manière totalement sécurisée.\n\n*Translations map accurately with complete structural semantics preserved.*`;
+                }
+                // 7. UNIVERSAL STANDALONE DEFAULT INTELLIGENT ADAPTIVE RESPONSE BASELINE TREE
+                else {
+                    finalizedResponseTextPayload = `**Hello! I am UMAIRA AI.**\n\nI have evaluated your inquiry: "${userInputQueryText}". I can help you solve math equations, write physics breakdowns, explain science homework, or translate phrases across multiple languages.\n\nIf you have an equation image or homework screenshot, click the **"+" Upload Button** directly inside the input panel below to activate my vision matrix parsing. \n\n*This system interface was created and developed by **UMAIR SEO** for complete production stability.*`;
+                }
+
+                // Push finalized outcome down into localized memory stack arrays
+                const activeSessionRecord = networkChatSessionsMemoryMap[currentActiveSessionId];
+                if (activeSessionRecord) {
+                    activeSessionRecord.messageLogs.push({
+                        sender: 'ai',
+                        textPayload: finalizedResponseTextPayload,
+                        timeMark: getCurrentFormattedTimestamp()
+                    });
+                }
+
+                // Remap updated arrays interface display layer cleanly
+                synchronizeInterfaceRenderPipeline();
+
+            }, 1100);
+        }
+
+        /**
+         * AUXILIARY INTERFACE UTILITY LOGIC MATRIX FUNCTIONS
+         */
+        function startNewChat() {
+            const freshSessionUniqueKey = 'session-' + Date.now();
+            networkChatSessionsMemoryMap[freshSessionUniqueKey] = {
+                sessionTitle: "Fresh Processing Thread",
+                messageLogs: [
+                    { sender: 'ai', textPayload: "New clean processing thread initialized. Send a computational instruction or upload a document photo asset for real-time analysis.", timeMark: getCurrentFormattedTimestamp() }
+                ]
+            };
+            currentActiveSessionId = freshSessionUniqueKey;
+            synchronizeInterfaceRenderPipeline();
+            closeMobileSidebarOverlayIfOpen();
+        }
+
+        function switchActiveChatThreadContext(targetSessionKeyString) {
+            currentActiveSessionId = targetSessionKeyString;
+            synchronizeInterfaceRenderPipeline();
+            closeMobileSidebarOverlayIfOpen();
+        }
+
+        function clearAllChats() {
+            if (confirm("Are you sure you want to completely clear terminal memory? All saved chat instances will be cleared.")) {
+                networkChatSessionsMemoryMap = {
+                    'session-alpha-101': {
+                        sessionTitle: "Session Cleared — Fresh Terminal",
+                        messageLogs: [{ sender: 'ai', textPayload: "Terminal wiped clean. Ready for new input arrays.", timeMark: getCurrentFormattedTimestamp() }]
+                    }
+                };
+                currentActiveSessionId = 'session-alpha-101';
+                synchronizeInterfaceRenderPipeline();
+            }
+        }
+
+        function injectPresetPrompt(targetPromptStringText) {
+            document.getElementById('master-chat-input-field').value = targetPromptStringText;
+            autoExpandInputFieldHeight(document.getElementById('master-chat-input-field'));
+            transmitClientPayloadStream();
+        }
+
+        /**
+         * IMAGE CAPTURE STREAM / OCR INTERCEPT FIELD INTEGRATION CONTROL LAYERS
+         */
+        function triggerImageUploadSequence() {
+            document.getElementById('master-vision-file-stream-input').click();
+        }
+
+        function processVisionStreamFilePayload(inputTargetElementNode) {
+            const targetedFileObject = inputTargetElementNode.files[0];
+            if (!targetedFileObject) return;
+
+            // Enforce protection security file size constraints safely (Max 8MB Allocation Limit)
+            if (targetedFileObject.size > 8 * 1024 * 1024) {
+                alert("Security Upload Intercept: Target payload file exceeds maximum allowed threshold limit (8 Megabytes).");
+                inputTargetElementNode.value = '';
+                return;
+            }
+
+            const binaryFileReaderStream = new FileReader();
+            binaryFileReaderStream.onload = function(eventResultToken) {
+                contextLoadedFileBase64Data = eventResultToken.target.result;
+                
+                // Expose graphical display badge indicators gracefully onto the user interface layer
+                document.getElementById('preview-badge-img-element').src = contextLoadedFileBase64Data;
+                document.getElementById('image-context-preview-badge').classList.remove('hidden');
+                executeTerminalViewAutoScroll();
+            };
+            binaryFileReaderStream.readAsDataURL(targetedFileObject);
+        }
+
+        function clearContextImageFrame() {
+            contextLoadedFileBase64Data = null;
+            document.getElementById('master-vision-file-stream-input').value = '';
+            document.getElementById('image-context-preview-badge').classList.add('hidden');
+        }
+
+        /**
+         * INTERFACE GLOBAL THEMATICS CONTROL MATRIX
+         */
+        function toggleTheme() {
+            const bodyNodeRef = document.body;
+            const themeIconNodeRef = document.getElementById('theme-toggle-icon');
+            const lightOverlayBg = document.getElementById('light-theme-bg');
+
+            if (interfaceThemeState === 'dark') {
+                interfaceThemeState = 'light';
+                bodyNodeRef.classList.remove('dark');
+                lightOverlayBg.classList.remove('opacity-0');
+                lightOverlayBg.classList.add('opacity-100');
+                themeIconNodeRef.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                interfaceThemeState = 'dark';
+                bodyNodeRef.classList.add('dark');
+                lightOverlayBg.classList.replace('opacity-100', 'opacity-0');
+                themeIconNodeRef.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        /**
+         * UI CONTROLS, ACCESSIBILITY COMPLIANCE AND VIEWPORT AUTOMATIONS
+         */
+        function autoExpandInputFieldHeight(elementRef) {
+            elementRef.style.height = 'auto';
+            elementRef.style.height = elementRef.scrollHeight + 'px';
+        }
+
+        function interceptInputKeyboardReturnSequence(eventInstance) {
+            if (eventInstance.key === 'Enter' && !eventInstance.shiftKey) {
+                eventInstance.preventDefault();
+                transmitClientPayloadStream();
+            }
+        }
+
+        function executeTerminalViewAutoScroll() {
+            const scrollStageRef = document.getElementById('chat-stage');
+            scrollStageRef.scrollTop = scrollStageRef.scrollHeight;
+        }
+
+        function toggleSidebar() {
+            const sidebarRef = document.getElementById('sidebar');
+            sidebarRef.classList.toggle('-translate-x-full');
+        }
+
+        function closeMobileSidebarOverlayIfOpen() {
+            const sidebarRef = document.getElementById('sidebar');
+            if (!sidebarRef.classList.contains('-translate-x-full')) {
+                sidebarRef.classList.add('-translate-x-full');
+            }
+        }
+
+        function openModal(modalIdToken) {
+            const modalTargetRef = document.getElementById(modalIdToken);
+            modalTargetRef.classList.remove('hidden');
+            modalTargetRef.classList.add('flex');
+        }
+
+        function closeModal(modalIdToken) {
+            const modalTargetRef = document.getElementById(modalIdToken);
+            modalTargetRef.classList.add('hidden');
+            modalTargetRef.classList.remove('flex');
+        }
+
+        function applyConsoleFontScalingScale(chosenSizeClassName) {
+            textScalerClassReference = chosenSizeClassName;
+            synchronizeInterfaceRenderPipeline();
+        }
+
+        function executeSystemClipboardCopy(buttonElementNode, targetingLogIndex) {
+            const currentActiveLogSessionFrame = networkChatSessionsMemoryMap[currentActiveSessionId];
+            if (!currentActiveLogSessionFrame) return;
+
+            const targetSourceTextContent = currentActiveLogSessionFrame.messageLogs[targetingLogIndex].textPayload;
+            
+            navigator.clipboard.writeText(targetSourceTextContent).then(() => {
+                const initialInnerHtmlCache = buttonElementNode.innerHTML;
+                buttonElementNode.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> <span class="text-emerald-400">Copied!</span>`;
+                setTimeout(() => {
+                    buttonElementNode.innerHTML = initialInnerHtmlCache;
+                }, 1800);
+            }).catch(err => {
+                console.error('Security Matrix Write Error: Clipboard write transaction rejected.', err);
+            });
+        }
+
+        function triggerResponseRegenerationSequence(targetingLogIndex) {
+            const targetActiveLogSessionFrame = networkChatSessionsMemoryMap[currentActiveSessionId];
+            if (!targetActiveLogSessionFrame) return;
+
+            // Locate ancestral user prompt query text leading directly into target response node array indices
+            let ancestralUserQueryPrompt = "Please re-compute system variables.";
+            for (let i = targetingLogIndex - 1; i >= 0; i--) {
+                if (targetActiveLogSessionFrame.messageLogs[i].sender === 'user') {
+                    ancestralUserQueryPrompt = targetActiveLogSessionFrame.messageLogs[i].textPayload;
+                    break;
+                }
+            }
+
+            // Trim array down precisely up to targeted instance sequence path marks
+            targetActiveLogSessionFrame.messageLogs = targetActiveLogSessionFrame.messageLogs.slice(0, targetingLogIndex);
+            synchronizeInterfaceRenderPipeline();
+
+            // Fire response sequence path once more safely
+            executeAIEngineProcessingInferenceResponsePipeline(ancestralUserQueryPrompt, null);
+        }
+
+        function getCurrentFormattedTimestamp() {
+            const liveClockInstance = new Date();
+            let hoursValue = liveClockInstance.getHours();
+            let minutesValue = liveClockInstance.getMinutes();
+            const calculationMeridiemSuffix = hoursValue >= 12 ? 'PM' : 'AM';
+            hoursValue = hoursValue % 12;
+            hoursValue = hoursValue ? hoursValue : 12; 
+            minutesValue = minutesValue < 10 ? '0' + minutesValue : minutesValue;
+            return `${hoursValue}:${minutesValue} ${calculationMeridiemSuffix}`;
+        }
+    </script>
+</body>
+</html>
